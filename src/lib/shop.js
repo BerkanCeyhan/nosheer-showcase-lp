@@ -6,7 +6,6 @@ export const PACKS = {
   3: { price: 3690, shipping: 0 },
   5: { price: 5390, shipping: 0 },
 }
-export const SINGLE = 1790
 export const CUTS = ['Tanga', 'Slip']
 export const COLORS = ['Schwarz', 'Beige']
 export const SIZES = ['S', 'M', 'L', 'XL']
@@ -25,7 +24,9 @@ const VARIANTS = {
 export const euro = (cents) =>
   (cents / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'
 
-export const image = (cut, color) => `/images/uw/einzel-${cut.toLowerCase()}-${color.toLowerCase()}.webp`
+// Resolves against Vite's base so the same build works on the domain and in a preview.
+export const asset = (path) => `${import.meta.env.BASE_URL}images/${path}`
+export const image = (cut, color) => asset(`uw/einzel-${cut.toLowerCase()}-${color.toLowerCase()}.webp`)
 
 // Cart permalink: opens the Shopify checkout with exactly this selection.
 export function checkoutUrl({ cut, size, colors }, search = '') {
@@ -39,8 +40,4 @@ export function checkoutUrl({ cut, size, colors }, search = '') {
   }
   const query = params.toString()
   return `https://nosheer.de/cart/${lines}${query ? `?${query}` : ''}`
-}
-
-export function track(event, data) {
-  if (typeof window !== 'undefined' && window.fbq) window.fbq('track', event, data)
 }
