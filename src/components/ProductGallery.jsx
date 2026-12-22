@@ -13,10 +13,14 @@ function Selection({ cut, colors }) {
   )
 }
 
+// The pack photos show the default mix. Any other mix falls back to the exact tiles.
+const PHOTO_BLACKS = { 3: 2, 5: 3 }
+
 export default function ProductGallery({ cut, colors }) {
-  const isPhotoPack = cut === 'Tanga' && colors.length === 3 && colors.filter((c) => c === 'Schwarz').length === 2
+  const count = colors.length
+  const hasPhoto = colors.filter((c) => c === 'Schwarz').length === PHOTO_BLACKS[count]
   const slides = [
-    [isPhotoPack ? asset('uw/pack-3.webp') : null, 'Deine Auswahl'],
+    [hasPhoto ? asset(`uw/bundle-${cut.toLowerCase()}-${count}.webp`) : null, `${count} × ${cut}: ${colors.join(', ')}`],
     [image(cut, 'Schwarz'), `${cut} in Schwarz`],
     [image(cut, 'Beige'), `${cut} in Beige`],
     [asset('uw/einlage-echt.webp'), 'Innenseite mit Einlage'],
@@ -25,11 +29,16 @@ export default function ProductGallery({ cut, colors }) {
   useEffect(() => setIndex(0), [cut, colors.join()])
   return (
     <div>
-      <div className="overflow-hidden rounded-[2rem] bg-[#EADFD3]">
+      <div className="relative overflow-hidden rounded-[2rem] bg-[#EADFD3]">
         {slides[index][0] ? (
-          <img src={slides[index][0]} alt={slides[index][1]} className="aspect-square w-full object-cover object-[50%_72%]" />
+          <img src={slides[index][0]} alt={slides[index][1]} className="aspect-square w-full object-cover" />
         ) : (
           <Selection cut={cut} colors={colors} />
+        )}
+        {index === 0 && hasPhoto && (
+          <span className="absolute right-[3%] top-[3%] grid aspect-square w-[17%] place-content-center rounded-full bg-accent text-center font-heading text-[13px] font-semibold leading-tight text-white md:text-base" aria-hidden="true">
+            <span className="text-xl font-bold leading-none md:text-3xl">{count}</span>Stück
+          </span>
         )}
       </div>
       <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
