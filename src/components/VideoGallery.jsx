@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { asset } from '../lib/shop';
 import { X, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 
 const VIDEOS = [
-  './images/AQPKdFNUU3q7f4E1epWhxX4-S433-3rbxil-tRj2jsVVyYJm2gtKSYpZus0EVD4tZ5Q_M9Vim_SN5fK-76GpcFC-.mp4',
-  './images/AQOxpn6KL5cpvnhmFbpiDJNUfKEgp2ZJ0J4LKwKTGdLpAYCyMqhoOZwykS2SBMHEM--nhFHGV2bfaEGica6qyHFmlABEyahFlVux1cg.mp4',
-  './images/AQNQCPlX23TAP9sN9-yIldUC75XxPGp81RcHRr0u6UTAd_870Rq3cpmQRPQcwRezq7M_jrgEORPdg6onSVLvIIK8gjnuKeq_fdndCcJHfA.mp4',
+  asset('AQPKdFNUU3q7f4E1epWhxX4-S433-3rbxil-tRj2jsVVyYJm2gtKSYpZus0EVD4tZ5Q_M9Vim_SN5fK-76GpcFC-.mp4'),
+  asset('AQOxpn6KL5cpvnhmFbpiDJNUfKEgp2ZJ0J4LKwKTGdLpAYCyMqhoOZwykS2SBMHEM--nhFHGV2bfaEGica6qyHFmlABEyahFlVux1cg.mp4'),
+  asset('AQNQCPlX23TAP9sN9-yIldUC75XxPGp81RcHRr0u6UTAd_870Rq3cpmQRPQcwRezq7M_jrgEORPdg6onSVLvIIK8gjnuKeq_fdndCcJHfA.mp4'),
 ];
 
 // Autoplay nur wenn im Viewport – spart CPU/Bandbreite (Performance)
@@ -28,6 +29,7 @@ const PreviewVideo = ({ src, onOpen }) => {
   return (
     <button
       onClick={onOpen}
+      aria-label="Video ansehen"
       className="group relative w-full overflow-hidden rounded-2xl bg-background aspect-[9/16] border border-text/5 shadow-sm"
     >
       <video
@@ -141,10 +143,10 @@ const VideoGallery = () => {
   }, []);
 
   return (
-    <section className="py-16 bg-white w-full px-4">
+    <section className="py-16 md:py-24 bg-surface w-full px-4">
       <div className="max-w-4xl mx-auto">
         <h2 className="text-2xl md:text-4xl font-heading font-bold text-text mb-8 text-center">
-          Sieh NOSHEER in Aktion
+          Schau selbst
         </h2>
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
           {VIDEOS.map((src, i) => (
