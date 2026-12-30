@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import { asset } from '../lib/shop';
+import { asset, euro, lowestPiecePrice } from '../lib/shop';
 import ProductGallery from './ProductGallery';
 import BuyBox from './BuyBox';
 
-const Hero = ({ selection }) => {
+const Hero = ({ selection, onSale }) => {
   const markerRef = useRef(null);
 
   useEffect(() => {
@@ -19,10 +19,15 @@ const Hero = ({ selection }) => {
       <header className="flex justify-center py-4">
         <img src={asset('Logo_Nosheer.png')} alt="NOSHEER" width="430" height="82" className="h-6 w-auto" />
       </header>
-      <div className="mx-auto grid max-w-6xl gap-x-14 gap-y-5 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-[auto_1fr] lg:pt-4">
-        <div className="lg:col-start-2">
-          <h1 className="text-[2.35rem] font-bold leading-[1.02] tracking-tight text-text sm:text-5xl">
-            Unterwäsche, die man nicht sieht. <span className="block">Auch vorne nicht.</span>
+      <div className="mx-auto grid max-w-6xl gap-x-14 gap-y-5 lg:grid-cols-[1.05fr_1fr] lg:gap-y-8 lg:pt-4">
+        <div className="lg:col-span-2">
+          {/* Sized so that "Unsichtbare Unterwäsche." fits on one line on phones, and both claims from lg up. */}
+          <h1 className="text-[min(3rem,calc((100vw-2rem)/11.8))] font-bold leading-[1.08] tracking-tight text-text xl:text-[3.5rem]">
+            {onSale ? (
+              <>Unsichtbare Unterwäsche. <span className="block lg:inline">Jetzt ab {euro(lowestPiecePrice)}.</span></>
+            ) : (
+              <>Unterwäsche, die man nicht sieht. <span className="block lg:inline">Auch vorne nicht.</span></>
+            )}
           </h1>
           <p className="mt-3 text-lg leading-snug text-text/80">
             Sitzt wie eine{' '}
@@ -32,13 +37,13 @@ const Hero = ({ selection }) => {
                 <path d="M3 13 C 55 9, 110 8, 165 10 C 185 11, 205 12, 217 10" fill="none" stroke="#FACC15" strokeWidth="12" strokeLinecap="round" opacity="0.55" />
               </svg>
             </span>
-            . Der Rand ist verklebt statt genäht. Vorne liegt eine dünne Einlage gegen Cameltoe.
+            . Kein Rand, der sich abzeichnet. Vorne liegt eine funktionale Einlage gegen Cameltoe.
           </p>
         </div>
-        <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
-          <ProductGallery cut={selection.cut} colors={selection.colors} />
+        <div>
+          <ProductGallery cuts={selection.cuts} colors={selection.colors} />
         </div>
-        <div className="lg:col-start-2">
+        <div>
           <BuyBox selection={selection} />
         </div>
       </div>

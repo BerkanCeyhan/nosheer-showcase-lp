@@ -4,8 +4,7 @@ import { asset } from '../lib/shop';
 
 // Every row must be backed by the product data on nosheer.de and be false for ordinary sewn underwear.
 const ROWS = [
-  'Keine Randnaht, die sich abzeichnet',
-  'Rand verklebt statt genäht',
+  'Kein Rand, der sich abzeichnet',
   'Einlage vorne gegen Cameltoe',
   'Kanten mit Laser geschnitten',
 ];
