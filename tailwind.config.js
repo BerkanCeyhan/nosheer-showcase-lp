@@ -13,9 +13,9 @@ export default {
         surface: '#FFFFFF',    // Pure White
       },
       fontFamily: {
-        heading: ['Outfit', 'sans-serif'],
-        body: ['DM Sans', 'sans-serif'],
-        mono: ['Space Grotesk', 'sans-serif'],
+        heading: ['Outfit Variable', 'sans-serif'],
+        body: ['DM Sans Variable', 'sans-serif'],
+        mono: ['Outfit Variable', 'sans-serif'],
       },
     },
   },
